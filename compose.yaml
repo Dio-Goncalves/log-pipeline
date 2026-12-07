@@ -1,0 +1,20 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web/site:/usr/share/nginx/html:ro
+      - logs:/var/log/nginx-shared
+
+  analyzer:
+    build: ./analyzer
+    volumes:
+      - logs:/logs:ro
+    command: ["/logs/access.log"]
+    depends_on:
+      - web
+
+volumes:
+  logs:
