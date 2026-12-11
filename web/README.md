@@ -1,4 +1,12 @@
 # About nginx.conf
+```
+server {
+	listen 80;
+	root /usr/share/nginx/html;
+	access_log /var/log/nginx-shared/access.log combined;
+}
+```
+
 On the nginx configuration file, we start by defining one virtual website that nginx will answer for with the `server {}` block.
 
 Then, inside the aforementioned block we tell the server which port it has to listen to, in this case port 80. This refers to the port *inside* the container, the `80` on the right side of `"8080:80"` in the `compose.yaml` file. Docker forwards the host machine's port 8080 to the container port 80. 
